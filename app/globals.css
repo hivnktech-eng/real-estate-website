@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Updated color scheme to use #3c2415 and #ddd9ce */
+    --background: 30 27% 92%; /* #ddd9ce - light cream */
+    --foreground: 30 36% 16%; /* #3c2415 - dark brown */
+
+    --card: 30 27% 92%; /* #ddd9ce - light cream */
+    --card-foreground: 30 36% 16%; /* #3c2415 - dark brown */
+
+    --popover: 30 27% 92%; /* #ddd9ce - light cream */
+    --popover-foreground: 30 36% 16%; /* #3c2415 - dark brown */
+
+    --primary: 30 36% 16%; /* #3c2415 - dark brown */
+    --primary-foreground: 30 27% 92%; /* #ddd9ce - light cream */
+
+    --secondary: 30 20% 75%; /* lighter variation of cream */
+    --secondary-foreground: 30 36% 16%; /* #3c2415 - dark brown */
+
+    --muted: 30 20% 75%; /* lighter variation of cream */
+    --muted-foreground: 30 30% 30%; /* medium brown for better contrast */
+
+    --accent: 30 36% 16%; /* #3c2415 - dark brown */
+    --accent-foreground: 30 27% 92%; /* #ddd9ce - light cream */
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 30 27% 92%; /* #ddd9ce - light cream */
+
+    --gold: 30 36% 16%; /* #3c2415 - dark brown accent */
+    --gold-foreground: 30 27% 92%; /* #ddd9ce - light cream */
+
+    --border: 30 30% 70%; /* medium cream for borders */
+    --input: 30 30% 70%; /* medium cream for inputs */
+    --ring: 30 36% 16%; /* #3c2415 - dark brown */
+
+    --radius: 1rem;
+  }
+
+  .dark {
+    /* Dark mode using inverted colors */
+    --background: 30 36% 16%; /* #3c2415 - dark brown */
+    --foreground: 30 27% 92%; /* #ddd9ce - light cream */
+
+    --card: 30 36% 16%; /* #3c2415 - dark brown */
+    --card-foreground: 30 27% 92%; /* #ddd9ce - light cream */
+
+    --popover: 30 36% 16%; /* #3c2415 - dark brown */
+    --popover-foreground: 30 27% 92%; /* #ddd9ce - light cream */
+
+    --primary: 30 27% 92%; /* #ddd9ce - light cream */
+    --primary-foreground: 30 36% 16%; /* #3c2415 - dark brown */
+
+    --secondary: 30 30% 25%; /* darker variation */
+    --secondary-foreground: 30 27% 92%; /* #ddd9ce - light cream */
+
+    --muted: 30 30% 25%; /* darker variation */
+    --muted-foreground: 30 20% 70%; /* lighter brown for contrast */
+
+    --accent: 30 27% 92%; /* #ddd9ce - light cream */
+    --accent-foreground: 30 36% 16%; /* #3c2415 - dark brown */
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 30 27% 92%; /* #ddd9ce - light cream */
+
+    --gold: 30 27% 92%; /* #ddd9ce - light cream accent */
+    --gold-foreground: 30 36% 16%; /* #3c2415 - dark brown */
+
+    --border: 30 30% 30%; /* darker borders */
+    --input: 30 30% 30%; /* darker inputs */
+    --ring: 30 27% 92%; /* #ddd9ce - light cream */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+}
+
+/* Text shadow utilities - Enhanced for better text visibility */
+.text-shadow-sm {
+  text-shadow: 0 1px 2px rgba(60, 36, 21, 0.3);
+}
+
+.text-shadow-md {
+  text-shadow: 0 2px 4px rgba(60, 36, 21, 0.4);
+}
+
+.text-shadow-lg {
+  text-shadow: 0 4px 8px rgba(60, 36, 21, 0.5);
+}
+
+/* Glass effect utilities - Updated with premium 2025 feel */
+.glass-effect {
+  @apply bg-[#ddd9ce]/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(60,36,21,0.1)];
+}
+
+.glass-nav {
+  @apply bg-[#3c2415]/70 backdrop-blur-xl border-b border-[#ddd9ce]/10 transition-all duration-500;
+  transition-timing-function: var(--ease-out-quint);
+}
+
+.dark .glass-nav {
+  @apply bg-[#3c2415]/80 backdrop-blur-xl border-b border-[#ddd9ce]/5;
+}
+
+/* Premium Motion Curves */
+:root {
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out-expo: cubic-bezier(1, 0, 0, 1);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Text Reveal Animation Utility */
+.text-reveal {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.text-reveal-inner {
+  display: inline-block;
+}
+
+/* Global Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, #3c2415, #8a6d3b);
+  transform-origin: 0%;
+  z-index: 100;
+}
+
+/* Animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 3s var(--ease-out-expo) infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite linear;
+  background: linear-gradient(
+    to right,
+    rgba(221, 217, 206, 0) 0%,
+    rgba(221, 217, 206, 0.2) 50%,
+    rgba(221, 217, 206, 0) 100%
+  );
+  background-size: 1000px 100%;
+}
+
+/* Gold gradient text - Updated to use new color scheme */
+.gold-gradient-text {
+  @apply text-transparent bg-clip-text;
+  background-image: linear-gradient(to right, #3c2415, #5a3621, #3c2415);
+}
+
+/* Responsive text sizing */
+@media (max-width: 640px) {
+  .responsive-text {
+    font-size: 0.875rem;
+  }
+}
+
+/* Improved card hover effects */
+.card-hover-effect {
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card-hover-effect:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 25px -5px rgba(60, 36, 21, 0.1), 0 10px 10px -5px rgba(60, 36, 21, 0.04);
+}
+
+/* Luxury border effect - Updated to new color scheme */
+.luxury-border {
+  position: relative;
+}
+
+.luxury-border::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #3c2415, transparent);
+}
+
+/* Responsive grid layouts */
+.responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .responsive-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar - Updated to new color scheme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(60, 36, 21, 0.5);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(60, 36, 21, 0.8);
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 768px) {
+  /* Improve tap targets */
+  .tap-target {
+    @apply p-3;
+  }
+
+  /* Reduce motion for better performance */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Optimize images for mobile */
+  img {
+    @apply max-w-full h-auto;
+  }
+
+  /* Improve form elements on mobile */
+  input,
+  select,
+  textarea {
+    @apply text-base; /* Prevents iOS zoom on focus */
+  }
+
+  /* Fix viewport issues */
+  .viewport-fix {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+  }
+}
